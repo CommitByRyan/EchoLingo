@@ -1,0 +1,68 @@
+{
+  "audio": {
+    "source": "loopback",
+    "device": "",
+    "samplerate": 16000,
+    "blocksize_ms": 30,
+    "vad": {
+      "min_threshold": 0.008,
+      "noise_multiplier": 3.0,
+      "start_frames": 2,
+      "end_ms": 300,
+      "pre_roll_ms": 300,
+      "min_segment_s": 0.4,
+      "max_segment_s": 8.0
+    }
+  },
+  "asr": {
+    "provider": "local_whisper",
+    "local": {
+      "model_dir": "models/faster-whisper-small.en",
+      "compute_type": "int8",
+      "cpu_threads": 8,
+      "language": "en",
+      "initial_prompt": ""
+    },
+    "cloud": {
+      "base_url": "https://api.openai.com/v1",
+      "model": "whisper-1",
+      "api_key_env": "ASR_API_KEY",
+      "language": "en",
+      "timeout_s": 30
+    }
+  },
+  "translation": {
+    "provider": "local_nllb",
+    "local": {
+      "model_dir": "models/nllb-200-distilled-600M-ct2-int8",
+      "compute_type": "int8",
+      "intra_threads": 6,
+      "beam_size": 1,
+      "max_decoding_length": 128
+    },
+    "cloud": {
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-4o-mini",
+      "api_key_env": "TRANSLATE_API_KEY",
+      "timeout_s": 20,
+      "temperature": 0.2,
+      "max_tokens": 128,
+      "extra_body": {}
+    }
+  },
+  "glossary": {},
+  "ui": {
+    "overlay_width_ratio": 0.76,
+    "overlay_bottom_margin": 220,
+    "overlay_height": 190,
+    "overlay_alpha": 0.88,
+    "english_font_size": 13,
+    "chinese_font_size": 20,
+    "font_family_en": "Segoe UI",
+    "font_family_zh": "Microsoft YaHei UI"
+  },
+  "paths": {
+    "outputs_dir": "outputs",
+    "work_dir": "work"
+  }
+}
